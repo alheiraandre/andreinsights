@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>André Insights — Liderança Criativa &amp; Ecossistema</title>
+
+  <!-- Fontes Editoriais: Cormorant Garamond (Serifa) + Inter (Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       1. VARIÁVEIS & RESET (QUIET LUXURY)
+    ========================================= */
+    :root {
+      --bg-light: #F5F2ED;
+      --bg-dark: #161615;
+      --text-primary: #1E1D1B;
+      --text-secondary: #6E6A63;
+      --text-light: #F5F2ED;
+      --text-light-muted: rgba(245, 242, 237, 0.68);
+      --accent: #9E8970;
+      --line-dark: rgba(30, 29, 27, 0.14);
+      --line-light: rgba(245, 242, 237, 0.16);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1380px;
+      --gutter: clamp(1.5rem, 4vw, 4rem);
+      --ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.65;
+      background-color: var(--bg-light);
+      overflow-x: hidden;
+    }
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    /* =========================================
+       2. TIPOGRAFIA & UTILITÁRIOS
+    ========================================= */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-block;
+    }
+
+    .serif-display {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+    }
+
+    .reveal-line {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-line > span {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding-bottom: 0.45rem;
+      cursor: pointer;
+    }
+
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.3;
+    }
+
+    .editorial-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.6s var(--ease-editorial);
+      z-index: 1;
+    }
+
+    .editorial-link .arrow {
+      display: inline-block;
+      transition: transform 0.5s var(--ease-editorial);
+    }
+
+    .editorial-link:hover::before {
+      transform: scaleX(1);
+    }
+
+    .editorial-link:hover .arrow {
+      transform: translate(3px, -3px);
+    }
+
+    /* =========================================
+       3. NAVEGAÇÃO SUPERIOR MINIMALISTA
+    ========================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.6rem 0;
+      color: var(--text-light);
+      transition: background-color 0.45s ease, color 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(245, 242, 237, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      padding: 1.1rem 0;
+      border-bottom-color: var(--line-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease-editorial);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: inherit;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       4. HERO IMERSIVO (HERO.MP4)
+    ========================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 680px;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 22, 21, 0.52) 0%,
+        rgba(22, 22, 21, 0.44) 55%,
+        rgba(22, 22, 21, 0.72) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-media video {
+      filter: brightness(0.78) contrast(1.06) saturate(0.85);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      padding-top: 4rem;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 1.8rem;
+      color: var(--text-light-muted);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #DFD5C8;
+    }
+
+    .hero-subtitle {
+      max-width: 520px;
+      font-size: 1rem;
+      color: var(--text-light-muted);
+      font-weight: 300;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: var(--gutter);
+      right: var(--gutter);
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-light-muted);
+      border-top: 1px solid var(--line-light);
+      padding-top: 1.2rem;
+    }
+
+    /* =========================================
+       5. MANIFESTO DO ECOSSISTEMA
+    ========================================= */
+    .manifesto {
+      padding: clamp(6rem, 12vw, 11rem) 0;
+      background-color: var(--bg-light);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .manifesto-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .manifesto-quote {
+      font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+      color: var(--text-primary);
+      margin: 2rem 0 2.5rem;
+      line-height: 1.22;
+    }
+
+    .manifesto-text {
+      max-width: 640px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* =========================================
+       6. SHOWCASE DOS PILARES (AF OLIVEIRA & OLIVER WEAR)
+    ========================================= */
+    .projects-section {
+      padding: clamp(5rem, 10vw, 9rem) 0;
+      background-color: var(--bg-light);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 2.5rem;
+      margin-bottom: clamp(3.5rem, 7vw, 6rem);
+      border-bottom: 1px solid var(--line-dark);
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      align-items: center;
+      margin-bottom: clamp(6rem, 12vw, 10rem);
+    }
+
+    .project-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-row.is-reversed .project-media {
+      order: 2;
+    }
+
+    .project-row.is-reversed .project-info {
+      order: 1;
+    }
+
+    .project-media {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      max-height: 760px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #161615;
+    }
+
+    .project-index {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .project-name {
+      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      margin-bottom: 1rem;
+    }
+
+    .project-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.8rem;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 460px;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 2rem;
+      padding: 1.4rem 0;
+      margin-bottom: 2.2rem;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================
+       7. PILARES DE VALOR
+    ========================================= */
+    .pillars-section {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      padding: clamp(6rem, 11vw, 10rem) 0;
+    }
+
+    .pillars-header {
+      margin-bottom: 4rem;
+    }
+
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 120px 1fr 1.2fr;
+      gap: 2rem;
+      padding: 3.2rem 0;
+      border-top: 1px solid var(--line-light);
+      align-items: start;
+    }
+
+    .pillar-item:last-child {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .pillar-title {
+      font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    }
+
+    .pillar-desc {
+      color: var(--text-light-muted);
+      max-width: 520px;
+    }
+
+    /* =========================================
+       8. O FUNDADOR (FOUNDER-PORTRAIT.MP4)
+    ========================================= */
+    .founder-section {
+      padding: clamp(6rem, 12vw, 10rem) 0;
+      background-color: var(--bg-light);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+    }
+
+    .founder-portrait {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      max-height: 680px;
+      overflow: hidden;
+      background-color: #DCD6CC;
+    }
+
+    .founder-portrait video {
+      object-position: center 20%;
+      filter: contrast(1.04) saturate(0.95);
+    }
+
+    .audio-toggle-btn {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 3;
+      background: rgba(22, 22, 21, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--text-light);
+      border: 1px solid var(--line-light);
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .audio-toggle-btn:hover {
+      border-color: var(--accent);
+      background: rgba(22, 22, 21, 0.92);
+    }
+
+    .founder-bio {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin: 1.8rem 0 2.5rem;
+      max-width: 560px;
+    }
+
+    .founder-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      color: var(--text-primary);
+      padding-left: 1.8rem;
+      border-left: 1px solid var(--accent);
+      margin-bottom: 2.5rem;
+      line-height: 1.35;
+    }
+
+    .founder-signature {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .founder-role {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    /* =========================================
+       9. CONTATO DIRETO
+    ========================================= */
+    .contact-section {
+      padding: clamp(6rem, 11vw, 9rem) 0;
+      background-color: var(--bg-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(3rem, 7vw, 6rem);
+      align-items: start;
+    }
+
+    .contact-title {
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      margin: 1.2rem 0 1.8rem;
+    }
+
+    .contact-direct-links {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      align-items: flex-start;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-dark);
+      padding: 0.8rem 0;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      padding: 0;
+    }
+
+    .form-feedback {
+      font-size: 0.88rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    /* =========================================
+       10. RODAPÉ
+    ========================================= */
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--text-light-muted);
+      padding: 3.2rem 0;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-light);
+    }
+
+    /* =========================================
+       11. RESPONSIVIDADE
+    ========================================= */
+    @media (max-width: 960px) {
+      .project-row,
+      .founder-grid,
+      .contact-grid,
+      .pillar-item {
+        grid-template-columns: 1fr;
+      }
+
+      .project-row.is-reversed .project-media,
+      .project-row.is-reversed .project-info {
+        order: initial;
+      }
+
+      .pillar-item {
+        gap: 1rem;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.2rem;
+        transform: translateY(-100%);
+        transition: transform 0.6s var(--ease-editorial);
+      }
+
+      .nav-links.is-open {
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 101;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVEGAÇÃO SUPERIOR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#topo" class="brand-logo" data-scroll>André Insights</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">Menu</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#ecossistema" data-scroll>Ecossistema</a></li>
+        <li><a href="#af-oliveira" data-scroll>AF Oliveira</a></li>
+        <li><a href="#oliver-wear" data-scroll>Oliver Wear</a></li>
+        <li><a href="#fundador" data-scroll>O Fundador</a></li>
+        <li><a href="#contato" data-scroll>Contato</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. HERO IMERSIVO (IMAGENS/HERO.MP4) -->
+    <section class="hero">
+      <div class="hero-media">
+        <video
+          src="imagens/hero.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
+
+      <div class="container hero-content">
+        <span class="eyebrow hero-eyebrow">Liderança Criativa • Estratégia • Design</span>
+        <h1 class="serif-display hero-title">
+          <span class="reveal-line"><span>Percepções que transformam.</span></span>
+          <span class="reveal-line"><span><em>Conhecimentos</em> que perduram.</span></span>
+        </h1>
+        <p class="hero-subtitle">
+          Um ecossistema autoral onde os dados encontram a alma — unindo consultoria estratégica de precisão e moda brasileira atemporal.
+        </p>
+      </div>
+
+      <div class="scroll-cue">
+        <span>Rio de Janeiro — Brasil</span>
+        <span>Role para explorar ↓</span>
+      </div>
+    </section>
+
+    <!-- 2. MANIFESTO DO ECOSSISTEMA -->
+    <section class="manifesto" id="ecossistema">
+      <div class="container manifesto-inner">
+        <span class="eyebrow">O Ecossistema</span>
+        <h2 class="serif-display manifesto-quote js-fade-up">
+          “A verdadeira sofisticação nasce quando tecnologia, rigor estratégico e sensibilidade estética operam em silêncio para gerar valor real.”
+        </h2>
+        <p class="manifesto-text js-fade-up">
+          André Insights é a curadoria intelectual que conecta dois universos complementares: a precisão analítica da consultoria executiva e a expressão tangível do design autoral. Sem ruído, sem excessos.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. SHOWCASE DOS PILARES (SEM O CERNE) -->
+    <section class="projects-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Projetos Selecionados</span>
+            <h2 class="serif-display section-title">Dois Pilares, Uma Visão</h2>
+          </div>
+          <span class="eyebrow" style="color: var(--text-secondary);">01 — 02</span>
+        </div>
+
+        <!-- PROJETO 01: AF OLIVEIRA (IMAGENS/AFOLIVEIRA.MP4) -->
+        <article class="project-row" id="af-oliveira">
+          <div class="project-media">
+            <video
+              src="imagens/afoliveira.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+          </div>
+
+          <div class="project-info js-fade-up">
+            <span class="project-index">01</span>
+            <h3 class="serif-display project-name">AF Oliveira</h3>
+            <p class="project-tagline">Gerindo Complexidade. Entregando Certeza.</p>
+            <p class="project-desc">
+              Consultoria estratégica, arquitetura de dados e transformação digital para lideranças que buscam clareza em cenários complexos. Transformamos informação dispersa em decisões seguras e escaláveis.
+            </p>
+            <div class="project-meta">
+              <span>Estratégia</span>
+              <span>Tecnologia</span>
+              <span>Consultoria</span>
+            </div>
+            <a href="https://afoliveira.com.br" target="_blank" rel="noopener" class="editorial-link">
+              Acessar Projeto <span class="arrow">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJETO 02: OLIVER WEAR (IMAGENS/OLIVERWEARCO.MP4) -->
+        <article class="project-row is-reversed" id="oliver-wear">
+          <div class="project-media">
+            <video
+              src="imagens/oliwerwearco.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+          </div>
+
+          <div class="project-info js-fade-up">
+            <span class="project-index">02</span>
+            <h3 class="serif-display project-name">Oliver Wear Co</h3>
+            <p class="project-tagline">Sofisticação Brasileira com Raízes Autênticas.</p>
+            <p class="project-desc">
+              Moda essencial pensada nos detalhes: caimento impecável, tecidos selecionados e estética atemporal. Peças criadas para atravessar tendências passageiras com elegância discreta.
+            </p>
+            <div class="project-meta">
+              <span>Moda Autoral</span>
+              <span>Design</span>
+              <span>Brasil</span>
+            </div>
+            <a href="https://oliverwear.com.br" target="_blank" rel="noopener" class="editorial-link">
+              Ver Coleção <span class="arrow">↗</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PILARES DE VALOR -->
+    <section class="pillars-section">
+      <div class="container">
+        <div class="pillars-header">
+          <span class="eyebrow">Princípios</span>
+          <h2 class="serif-display section-title" style="margin-top: 0.8rem;">Pilares de Valor</h2>
+        </div>
+
+        <div class="pillar-item js-fade-up">
+          <span class="pillar-num">01</span>
+          <h3 class="serif-display pillar-title">Inovação Fluida</h3>
+          <p class="pillar-desc">
+            A tecnologia não deve ser um espetáculo à parte, mas um meio invisível que amplia a capacidade humana. Aplicamos inteligência artificial, automação e análise de dados com propósito claro e execução refinada.
+          </p>
+        </div>
+
+        <div class="pillar-item js-fade-up">
+          <span class="pillar-num">02</span>
+          <h3 class="serif-display pillar-title">Ecossistema Ético</h3>
+          <p class="pillar-desc">
+            Cada projeto carrega responsabilidade de longo prazo — da transparência na consultoria à produção consciente no vestuário. Construímos marcas e relações desenhadas para durar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. O FUNDADOR (IMAGENS/FOUNDER-PORTRAIT.MP4) -->
+    <section class="founder-section" id="fundador">
+      <div class="container founder-grid">
+        <div class="founder-portrait">
+          <video
+            id="founderVideo"
+            src="imagens/founder-portrait.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <button type="button" class="audio-toggle-btn" id="founderAudioBtn">
+            Ativar som
+          </button>
+        </div>
+
+        <div class="js-fade-up">
+          <span class="eyebrow">O Fundador</span>
+          <h2 class="serif-display section-title" style="margin-top: 0.8rem;">André Oliveira</h2>
+          <p class="founder-bio">
+            Estrategista, entusiasta de dados e líder criativo. Ao longo de sua trajetória, André tem construído pontes entre o rigor técnico da engenharia e a sensibilidade do design contemporâneo — traduzindo visões ambiciosas em negócios sólidos e experiências memoráveis.
+          </p>
+          <blockquote class="founder-quote">
+            “Não se trata de fazer mais barulho, mas de criar estruturas tão bem pensadas que falem por si mesmas.”
+          </blockquote>
+          <div class="founder-signature">André Oliveira</div>
+          <div class="founder-role">Fundador • André Insights</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTATO DIRETO -->
+    <section class="contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="js-fade-up">
+          <span class="eyebrow">Contato</span>
+          <h2 class="serif-display contact-title">Fale Diretamente</h2>
+          <p style="color: var(--text-secondary); max-width: 420px;">
+            Para projetos de consultoria estratégica, parcerias criativas ou conversas sobre o ecossistema, envie uma mensagem direta.
+          </p>
+
+          <div class="contact-direct-links">
+            <a href="https://wa.me/5521993333676" target="_blank" rel="noopener" class="editorial-link">
+              WhatsApp • (21) 99333-3676 <span class="arrow">↗</span>
+            </a>
+            <a href="mailto:contato@andreinsights.com.br" class="editorial-link">
+              contato@andreinsights.com.br <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form js-fade-up" id="contactForm">
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Como prefere ser chamado" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Conte brevemente sobre o seu projeto ou ideia" required></textarea>
+          </div>
+
+          <button type="submit" class="editorial-link submit-btn">
+            Enviar Mensagem <span class="arrow">↗</span>
+          </button>
+
+          <p class="form-feedback" id="formFeedback">
+            Mensagem recebida com sucesso. Retornaremos em breve.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 André Insights. Todos os direitos reservados.</div>
+      <div class="footer-links">
+        <a href="#af-oliveira" data-scroll>AF Oliveira</a>
+        <a href="#oliver-wear" data-scroll>Oliver Wear</a>
+        <a href="https://wa.me/5521993333676" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#topo" data-scroll>Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIBS: GSAP, ScrollTrigger & Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <script>
+    // 1. GARANTIR REPRODUÇÃO AUTOMÁTICA DOS VÍDEOS
+    document.querySelectorAll('video').forEach((vid) => {
+      vid.muted = true;
+      vid.defaultMuted = true;
+      const tryPlay = () => vid.play().catch(() => {});
+      if (vid.readyState >= 2) {
+        tryPlay();
+      } else {
+        vid.addEventListener('canplay', tryPlay, { once: true });
+      }
+    });
+
+    // 2. CONTROLE DE ÁUDIO NO VÍDEO DO FUNDADOR
+    const founderVideo = document.getElementById('founderVideo');
+    const founderAudioBtn = document.getElementById('founderAudioBtn');
+
+    if (founderVideo && founderAudioBtn) {
+      founderAudioBtn.addEventListener('click', () => {
+        founderVideo.muted = !founderVideo.muted;
+        if (!founderVideo.muted) {
+          founderVideo.volume = 1;
+          founderVideo.play().catch(() => {});
+          founderAudioBtn.textContent = 'Silenciar';
+        } else {
+          founderAudioBtn.textContent = 'Ativar som';
+        }
+      });
+    }
+
+    // 3. HEADER TRANSLÚCIDO AO ROLAR
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    });
+
+    // 4. MENU MOBILE
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      menuToggle.textContent = isOpen ? 'Fechar' : 'Menu';
+    });
+
+    // 5. SMOOTH SCROLL (LENIS) & ANIMAÇÕES (GSAP)
+    let lenis = null;
+
+    if (typeof Lenis !== 'undefined' && typeof gsap !== 'undefined') {
+      lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true
+      });
+
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // Animação de entrada do Hero
+      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+      heroTl
+        .from('.hero-eyebrow', { y: 20, opacity: 0, duration: 1, delay: 0.2 })
+        .from('.hero-title .reveal-line > span', {
+          yPercent: 110,
+          duration: 1.25,
+          stagger: 0.14
+        }, '-=0.7')
+        .from('.hero-subtitle', { y: 24, opacity: 0, duration: 1 }, '-=0.7')
+        .from('.scroll-cue', { opacity: 0, duration: 1 }, '-=0.6');
+
+      // Fade-up editorial ao rolar
+      gsap.utils.toArray('.js-fade-up').forEach((el) => {
+        gsap.from(el, {
+          y: 36,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 84%',
+            once: true
+          }
+        });
+      });
+    }
+
+    // 6. NAVEGAÇÃO SUAVE PARA ÂNCORAS
+    document.querySelectorAll('[data-scroll]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          navLinks.classList.remove('is-open');
+          menuToggle.textContent = 'Menu';
+          if (lenis) {
+            lenis.scrollTo(href, { offset: -40 });
+          } else {
+            const target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // 7. FEEDBACK DO FORMULÁRIO
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.style.display = 'block';
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
